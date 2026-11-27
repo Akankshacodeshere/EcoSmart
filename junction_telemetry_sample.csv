@@ -1,0 +1,6 @@
+junction_id,timestamp_utc,scenario,ns_queue_count,ew_queue_count,active_phase,fixed_avg_wait_s,ecosmart_avg_wait_s,wait_reduction_pct,fuel_saved_L_30min,co2_avoided_kg_30min,ambulance_wait_s
+BLR-JNC-01,2026-11-27T08:30:00Z,rush_hour,15,3,N-S_GREEN,28.4,14.2,50,1.85,4.27,6
+BLR-JNC-01,2026-11-27T09:00:00Z,rush_hour,18,4,N-S_GREEN,31.2,15.1,52,2.1,4.85,5
+BLR-JNC-01,2026-11-27T13:15:00Z,balanced,8,9,E-W_GREEN,22.0,19.8,10,0.42,0.97,7
+BLR-JNC-01,2026-11-27T18:45:00Z,both_heavy,16,15,N-S_GREEN,36.5,27.4,25,1.4,3.23,8
+BLR-JNC-01,2026-11-27T23:30:00Z,night,4,1,N-S_GREEN,19.6,7.8,60,0.95,2.19,5

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EcoSmart – Stop waiting. Start flowing.</title>
+<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--sky1:#04050d;--sky2:#2a1238;--glow:rgba(255,120,60,.55);--road:#0a0b14;--b1:#0b0d1c;--b2:#171a35;--win:#ffd98a;--dk:1;--bg:#06070f;--panel:rgba(10,12,26,.66);--tx:#f2f4ff;--mu:#a2abd0;--ac:#3cf08f;--red:#ff4a4a;--amb:#ffb938;--bd:rgba(255,255,255,.13);--sign:#0b7a43}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--sky1:#9fc0ea;--sky2:#ffdcb4;--glow:rgba(255,170,90,.6);--road:#3a3f52;--b1:#8d98b8;--b2:#6f7ba0;--win:#fff1c4;--dk:0;--bg:#f1ece6;--panel:rgba(255,255,255,.78);--tx:#16172a;--mu:#54597a;--ac:#0b8f55;--red:#d92f2f;--amb:#c98100;--bd:rgba(20,20,40,.15)}}
+:root[data-theme="light"]{--sky1:#9fc0ea;--sky2:#ffdcb4;--glow:rgba(255,170,90,.6);--road:#3a3f52;--b1:#8d98b8;--b2:#6f7ba0;--win:#fff1c4;--dk:0;--bg:#f1ece6;--panel:rgba(255,255,255,.78);--tx:#16172a;--mu:#54597a;--ac:#0b8f55;--red:#d92f2f;--amb:#c98100;--bd:rgba(20,20,40,.15)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+#cg{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,80,.16),transparent 65%);pointer-events:none;z-index:-1}
+@media(hover:none){#cg{display:none}}
+h1,h2,.disp{font-family:"Unbounded","Space Grotesk",system-ui,sans-serif;letter-spacing:-.04em}
+#ld{position:fixed;inset:0;z-index:100;background:#05060d;display:grid;place-content:center;justify-items:center;gap:22px;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+#ld.gone{transform:translateY(-100%)}
+#ld .ls{display:flex;gap:14px;padding:16px 22px;border-radius:40px;background:#111426;border:1px solid #2a3050}
+#ld i{width:34px;height:34px;border-radius:50%;background:#1d2138;transition:.3s}
+#ld i.on.r{background:#ff3b3b;box-shadow:0 0 30px #ff3b3b}#ld i.on.y{background:#ffc83d;box-shadow:0 0 30px #ffc83d}#ld i.on.g{background:#3cf08f;box-shadow:0 0 30px #3cf08f}
+#ld p{margin:0;color:#aab3d8;letter-spacing:.3em;font-size:13px;text-transform:uppercase}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;transition:.35s}
+nav.s{background:var(--panel);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);padding:10px 5vw}
+.logo{display:flex;gap:10px;align-items:center;font:800 18px "Unbounded",sans-serif;color:var(--tx);text-decoration:none;letter-spacing:-.04em}
+.mini{display:flex;flex-direction:column;gap:3px;padding:5px 6px;border-radius:9px;background:#111426}.mini b{width:7px;height:7px;border-radius:50%;background:var(--red)}.mini b:nth-child(2){background:var(--amb)}.mini b:nth-child(3){background:var(--ac)}
+.lk{display:flex;gap:26px;align-items:center}.lk a{color:var(--mu);text-decoration:none;font-size:14px;transition:.2s}.lk a:hover{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:700 15px "Space Grotesk",sans-serif;padding:13px 24px;border-radius:99px;background:var(--amb);color:#1b1200;text-decoration:none;transition:.3s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 34px -10px var(--amb)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 40px -10px var(--amb)}
+.btn.o{background:var(--panel);color:var(--tx);border:1px solid var(--bd);box-shadow:none;backdrop-filter:blur(8px)}.btn.o:hover{border-color:var(--amb)}
+@media(max-width:780px){.lk a:not(.btn){display:none}}
+.rd{position:fixed;right:16px;top:18%;height:64%;width:3px;border-radius:3px;background:repeating-linear-gradient(var(--bd) 0 10px,transparent 10px 20px);z-index:40}
+.rd i{position:absolute;left:-5px;width:13px;height:13px;border-radius:50%;background:var(--amb);box-shadow:0 0 18px 4px var(--amb);top:0}@media(max-width:780px){.rd{display:none}}
+section{max-width:1180px;margin:0 auto;padding:100px 5vw;position:relative}
+.eb{font:700 12px "Space Grotesk";letter-spacing:.22em;text-transform:uppercase;color:var(--amb)}
+h2{font-size:clamp(28px,4.6vw,52px);line-height:1.05;margin:10px 0 14px}
+.lead{color:var(--mu);font-size:17px;max-width:620px}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .14em}.w>span{display:inline-block;transform:translateY(115%) rotate(4deg);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*70ms)}.in .w>span{transform:none}
+.js .rv{opacity:0;transform:translateY(46px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.js .rv.rl{transform:translateX(-70px)}.js .rv.rr{transform:translateX(70px)}.js .rv.in{opacity:1;transform:none}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding-top:130px}@media(max-width:900px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(34px,5.2vw,68px);line-height:.98;margin:18px 0 22px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--ac),var(--amb),var(--red));background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite;display:inline-block}
+@keyframes sh{to{background-position:220% 0}}
+.tag{display:inline-flex;gap:9px;align-items:center;padding:7px 15px;border:1px solid var(--bd);background:var(--panel);backdrop-filter:blur(10px);border-radius:99px;font-size:13px;color:var(--mu)}.tag b{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac);animation:bl 1.4s infinite}@keyframes bl{50%{opacity:.25}}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.scene{position:relative;height:560px;display:grid;place-items:center;perspective:900px}@media(max-width:900px){.scene{height:520px}}
+.tlw{transform-style:preserve-3d;transform:rotateY(calc(var(--mx,0)*16deg)) rotateX(calc(var(--my,0)*-10deg));transition:transform .2s;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{translate:0 -16px}}
+.box{width:150px;padding:16px 18px 10px;border-radius:36px;background:linear-gradient(150deg,#323858,#0c0e1b 70%);box-shadow:inset 3px 3px 8px rgba(255,255,255,.12),inset -6px -8px 14px rgba(0,0,0,.6),0 50px 90px -20px rgba(0,0,0,.7)}
+.lamp{width:100px;height:100px;border-radius:50%;margin:0 auto 14px;position:relative;background:radial-gradient(circle at 35% 30%,#2b3050,#10121f);transition:.35s;box-shadow:inset 0 4px 10px rgba(0,0,0,.7)}
+.lamp::before{content:"";position:absolute;left:-8px;right:-8px;top:-9px;height:55%;border-radius:60px 60px 0 0;border-top:10px solid #070813}
+.lamp.on.r{background:radial-gradient(circle at 35% 30%,#ffb0b0,#ff2b2b 45%,#7a0000);box-shadow:0 0 70px 16px rgba(255,50,50,.6)}.lamp.on.y{background:radial-gradient(circle at 35% 30%,#fff0b0,#ffc01f 45%,#7a5200);box-shadow:0 0 70px 16px rgba(255,190,30,.6)}.lamp.on.g{background:radial-gradient(circle at 35% 30%,#b9ffd6,#2bf08a 45%,#006b36);box-shadow:0 0 70px 16px rgba(40,240,140,.6)}
+.pole{width:28px;height:150px;margin:-4px auto 0;background:linear-gradient(90deg,#10132a,#3d4468 45%,#10132a);border-radius:0 0 6px 6px}
+.sgn{position:absolute;display:grid;place-items:center;text-align:center;color:#111;font:800 13px "Unbounded",sans-serif;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.s1{width:112px;height:112px;border-radius:50%;background:#fff;border:10px solid var(--red);top:30px;left:0;line-height:1.1}.s1 b{display:block;font-size:24px}
+.s2{width:96px;height:96px;background:#ffc21f;border:5px solid #111;transform:rotate(45deg);right:20px;top:90px;border-radius:12px;animation-delay:-2s}.s2 span{transform:rotate(-45deg);font-size:34px}
+.s3{width:116px;height:116px;background:var(--red);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);color:#fff;bottom:50px;left:10px;animation-delay:-3.4s;font-size:12px}
+.hz{height:16px;background:repeating-linear-gradient(-45deg,var(--amb) 0 16px,#14141c 16px 32px);background-size:45px 45px;animation:hz 2s linear infinite;opacity:.9}@keyframes hz{to{background-position:45px 0}}
+.tk{background:var(--panel);backdrop-filter:blur(10px);overflow:hidden;padding:14px 0}.tk div{display:flex;gap:40px;width:max-content;animation:mq 34s linear infinite;font:700 14px "Unbounded";letter-spacing:.05em;color:var(--mu)}.tk span::after{content:"◆";margin-left:40px;color:var(--amb)}@keyframes mq{to{transform:translateX(-50%)}}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+@media(max-width:900px){.g4{grid-template-columns:1fr 1fr}}@media(max-width:700px){.g3,.g4{grid-template-columns:1fr}}
+.st{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--bd);border-radius:22px;padding:28px;transition:transform .25s}
+.st b{display:block;font:800 clamp(34px,5vw,56px) "Unbounded";color:var(--amb);letter-spacing:-.05em;line-height:1}.st p{margin:10px 0 0;color:var(--mu);font-size:14px}
+.ex{background:var(--sign);border:3px solid #fff;border-radius:12px;padding:30px 20px 20px;color:#fff;position:relative;transition:transform .25s;box-shadow:0 20px 40px -20px #000,inset 0 0 0 3px rgba(255,255,255,.12)}
+.ex em{position:absolute;top:-3px;left:14px;background:#fff;color:#0b7a43;font:800 11px "Unbounded";padding:5px 10px;border-radius:0 0 8px 8px;font-style:normal}
+.ex h3{font:800 24px "Unbounded";margin:6px 0;letter-spacing:-.04em}.ex p{margin:0;font-size:14px;opacity:.9}
+.demo{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:30px;padding:22px;margin-top:34px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.chp{border:1px solid var(--bd);background:transparent;color:var(--tx);padding:9px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px;transition:.2s}.chp:hover{border-color:var(--amb)}.chp.on{background:var(--amb);color:#1b1200;border-color:var(--amb);font-weight:700}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.pair>div{background:rgba(0,0,0,.28);border-radius:20px;padding:12px;border:1px solid var(--bd)}.ph{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:6px}.ph span{font-size:12px;color:var(--ac)}
+.pair canvas{width:100%;max-width:340px;aspect-ratio:1;display:block;margin:auto;border-radius:12px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}@media(max-width:700px){.kp{grid-template-columns:1fr 1fr}}
+.kp div{background:rgba(0,0,0,.28);border:1px solid var(--bd);border-radius:16px;padding:14px;text-align:center}.kp small{color:var(--mu);font-size:12px;display:block}.kp b{display:block;font:800 24px "Unbounded";color:var(--ac);letter-spacing:-.04em;margin:2px 0}
+.vd{margin:12px 0 0;text-align:center;color:var(--mu);font-size:14px}
+.cta2{text-align:center;background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:34px;padding:64px 22px;overflow:hidden}
+footer{background:var(--panel);backdrop-filter:blur(10px);border-top:1px solid var(--bd);padding:34px 5vw;color:var(--mu);font-size:14px;text-align:center}
+dialog{border:1px solid var(--bd);border-radius:24px;background:#10132a;color:#f2f4ff;padding:28px;width:min(440px,92vw)}dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+dialog input,dialog select{width:100%;padding:12px;margin:6px 0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#06070f;color:#f2f4ff;font:inherit}dialog label{font-size:13px;color:#a2abd0}
+.note{font-size:13px;color:var(--mu);margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.w>span{transform:none}#ld{display:none}}
+#sc{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg);opacity:.2}.hp{background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--bd);border-radius:28px;padding:30px}@media(max-width:560px){.hp{padding:20px}}#ld{animation:ldx .6s 4.5s forwards}@keyframes ldx{to{opacity:0;visibility:hidden}}
+</style></head><body>
+<div id="ld"><div class="ls"><i class="r"></i><i class="y"></i><i class="g"></i></div><p>EcoSmart</p></div>
+<canvas id="bg"></canvas><div id="sc"></div><div id="cg"></div><div class="rd"><i id="rdot"></i></div>
+<nav id="nav"><a class="logo" href="#top"><div class="mini"><b></b><b></b><b></b></div>EcoSmart</a>
+<div class="lk"><a href="#problem">Problem</a><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#impact">Impact</a><button class="btn" onclick="pm.showModal()">Request a pilot</button></div></nav>
+
+<section class="hero" id="top"><div class="hp">
+<span class="tag"><b></b> Adaptive signals · SDG 11 · 9 · 13</span>
+<h1 data-split="hero">Stop waiting.<br>Start <em>flowing.</em></h1>
+<p class="lead rv">EcoSmart gives green to the road that actually has cars. Less idling, fewer emissions, and a clear way through for ambulances, on junctions cities already have.</p>
+<div class="cta rv d1"><a class="btn" href="#demo">▶ See it work</a><button class="btn o" onclick="pm.showModal()">Request a pilot</button></div></div>
+<div class="scene" id="scene"><div class="tlw"><div class="box"><div class="lamp r" id="l0"></div><div class="lamp y" id="l1"></div><div class="lamp g" id="l2"></div></div><div class="pole"></div></div>
+<div class="sgn s1"><div>WAIT<b id="sg1">–</b>shorter</div></div><div class="sgn s2"><span>🚑</span></div><div class="sgn s3">STOP<br>IDLING</div></div></section>
+<div class="hz"></div><div class="tk"><div id="tk"></div></div><div class="hz"></div>
+
+<section id="problem"><span class="eb">The problem</span><h2 data-split>Red lights are burning our time.</h2><p class="lead rv">Fixed timers give every road the same green, even when one is jammed and the other is empty.</p>
+<div class="g3"><div class="st rv rl tilt"><b class="cnt" data-to="168">0</b><p>hours lost to congestion per driver in Bengaluru (TomTom 2025)</p></div><div class="st rv d1 tilt"><b><span class="cnt" data-to="29">0</span>×</b><p>emissions at some intersections compared with open road (Google)</p></div><div class="st rv rr tilt"><b>₹<span class="cnt" data-to="17.8" data-dec="1">0</span>L</b><p>per junction for a typical large adaptive rollout (Ludhiana)</p></div></div></section>
+
+<section id="demo"><span class="eb">Live comparison</span><h2 data-split>Same traffic. Two brains.</h2><p class="lead rv">Identical cars at both junctions. Left is a fixed timer, right is EcoSmart.</p>
+<div class="demo rv d1"><div class="row"><button class="chp on" data-n="14" data-e="4">🚗 Rush hour</button><button class="chp" data-n="9" data-e="9">⚖ Balanced</button><button class="chp" data-n="5" data-e="2">🌙 Night</button><button class="chp" data-n="16" data-e="14">🔥 Both heavy</button><button class="chp" id="am" style="border-color:var(--red);color:var(--red)">🚑 Send ambulance</button><button class="chp" id="rs">↺ Restart</button></div>
+<div class="pair"><div><div class="ph">Fixed timer <span id="s0"></span></div><canvas id="c0" width="340" height="340"></canvas></div><div><div class="ph">EcoSmart <span id="s1"></span></div><canvas id="c1" width="340" height="340"></canvas></div></div>
+<div class="kp"><div><small>Avg wait</small><b id="k1">–</b><small id="k1s"></small></div><div><small>Idling fuel</small><b id="k2">–</b><small id="k2s"></small></div><div><small>CO₂ from idling</small><b id="k3">–</b><small id="k3s"></small></div><div><small>Ambulance wait</small><b id="k4">–</b><small id="k4s"></small></div></div><p class="vd" id="vd">Warming up…</p></div></section>
+
+<section id="how"><span class="eb">How it works</span><h2 data-split>Take the next exit to flow.</h2>
+<div class="g4"><div class="ex rv d1 tilt"><em>EXIT 1</em><h3>See</h3><p>A camera on the pole counts waiting vehicles on every road.</p></div><div class="ex rv d2 tilt"><em>EXIT 2</em><h3>Decide</h3><p>A small computer picks the next green from live queues.</p></div><div class="ex rv d3 tilt"><em>EXIT 3</em><h3>Signal</h3><p>Lights change with a safe yellow. Green is always 8 to 45 s.</p></div><div class="ex rv d3 tilt"><em>EXIT 4</em><h3>Report</h3><p>Status goes to the city control room dashboard.</p></div></div>
+<div class="g3"><div class="st rv rl tilt"><b style="font-size:32px">⚡</b><p><strong>Adaptive green.</strong> Busy road gets more, empty road gives it up early.</p></div><div class="st rv d1 tilt"><b style="font-size:32px">🚑</b><p><strong>Emergency priority.</strong> Ambulance on red gets green after a safe yellow.</p></div><div class="st rv rr tilt"><b style="font-size:32px">🛟</b><p><strong>Fail-safe.</strong> If the camera fails, it reverts to a normal fixed timer.</p></div></div></section>
+
+<section id="impact"><span class="eb">Impact</span><h2 data-split>Live numbers from the simulation.</h2><p class="lead rv">They update from the demo above. Change the scenario and watch them move.</p>
+<div class="g4"><div class="st rv tilt"><b id="i1">0%</b><p>less waiting</p></div><div class="st rv d1 tilt"><b id="i2">0 L</b><p>fuel saved (30 min, one junction)</p></div><div class="st rv d2 tilt"><b id="i3">0 kg</b><p>CO₂ avoided</p></div><div class="st rv d3 tilt"><b id="i4">0 s</b><p>faster ambulance</p></div></div>
+<p class="note">Simulated single-junction results with assumed idling and emission rates. Real savings need field pilots.</p></section>
+
+<section><div class="cta2 rv"><span class="eb">Cities, campuses, police</span><h2 style="margin-top:10px">Pilot one junction first.</h2><p class="lead" style="margin:0 auto 26px">Install at a single junction or campus gate, measure the difference, then scale.</p><button class="btn" onclick="pm.showModal()">Request a pilot</button></div></section>
+<footer>EcoSmart Traffic Signals · Technology and Sustainability project · Prototype: all numbers on this page are simulated.</footer>
+
+<dialog id="pm"><h3 style="margin-top:0">Request a pilot</h3><div id="pf"><label>Name</label><input><label>Organisation</label><input><label>Email</label><input type="email"><label>I am a</label><select><option>Traffic police</option><option>Municipal authority</option><option>Campus / estate</option><option>Student / other</option></select><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn o" onclick="pm.close()">Cancel</button><button class="btn" onclick="pf.style.display='none';ok.style.display='block'">Send</button></div></div><p id="ok" style="display:none">Thanks! This is a prototype form, so nothing is sent yet.</p></dialog>
+
+<script>
+const $=id=>document.getElementById(id),R=Math.random;
+// text split
+function split(el){let i=0;const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(p=>{if(!p.trim()){out.push(document.createTextNode(p));return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.style.setProperty('--i',i++);s.textContent=p;w.appendChild(s);out.push(w)})}else if(n.nodeName==='BR')out.push(n);else{const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.style.setProperty('--i',i++);s.appendChild(n.cloneNode(true));w.appendChild(s);out.push(w)}});el.replaceChildren(...out)}
+document.querySelectorAll('[data-split]').forEach(split);
+function count(e){const to=+e.dataset.to,d=+(e.dataset.dec||0),t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1600),k=1-Math.pow(1-p,3);e.textContent=(to*k).toFixed(d);p<1&&requestAnimationFrame(f)})(t0)}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){if(!x.target.classList.contains('in')){x.target.classList.add('in');x.target.querySelectorAll('.cnt').forEach(count)}io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,[data-split]:not([data-split=hero])').forEach(e=>io.observe(e));
+// tilt
+document.querySelectorAll('.tilt').forEach(e=>{e.addEventListener('mousemove',v=>{const r=e.getBoundingClientRect(),x=(v.clientX-r.left)/r.width-.5,y=(v.clientY-r.top)/r.height-.5;e.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});e.addEventListener('mouseleave',()=>e.style.transform='')});
+// cursor + scene parallax
+const cg=$('cg'),sc=$('scene');addEventListener('mousemove',e=>{cg.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;const r=sc.getBoundingClientRect();sc.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(2));sc.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(2))});
+// scroll
+function vis(){document.querySelectorAll('.rv:not(.in),[data-split]:not(.in):not([data-split=hero])').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight*.92){e.classList.add('in');e.querySelectorAll('.cnt').forEach(count)}})}setInterval(vis,700);setTimeout(()=>document.querySelectorAll('[data-split=hero]').forEach(e=>e.classList.add('in')),4000);
+let sv=0,ly=0;const nav=$('nav'),dot=$('rdot');addEventListener('scroll',()=>{$('sc').style.opacity=Math.min(.8,.2+scrollY/800);vis();nav.classList.toggle('s',scrollY>30);sv=Math.min(8,sv+Math.abs(scrollY-ly)*.05);ly=scrollY;dot.style.top=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'});
+// ticker
+$('tk').innerHTML=[0,1].map(()=>['ADAPTIVE GREEN','EMERGENCY PRIORITY','FAIL-SAFE','LESS IDLING','LOWER CO₂','LOW-COST PILOT','SDG 11 · 9 · 13'].map(t=>`<span>${t}</span>`).join('')).join('');
+// hero signal cycle
+const L=[$('l0'),$('l1'),$('l2')];let seq=[[0,3400],[2,3400],[1,1200]],si=0;(function c(){L.forEach((l,i)=>l.classList.toggle('on',i===seq[si][0]));const d=seq[si][1];si=(si+1)%3;setTimeout(c,d)})();
+// background: night highway light trails
+const bg=$('bg'),bx=bg.getContext('2d');let W,H,hy,P,sky=[],str=[];
+function pal(){const s=getComputedStyle(document.documentElement),g=k=>s.getPropertyValue(k).trim();P={s1:g('--sky1'),s2:g('--sky2'),gl:g('--glow'),road:g('--road'),b1:g('--b1'),b2:g('--b2'),win:g('--win'),dk:g('--dk')==='1'}}
+function mk(h,col,wp,win){const c=document.createElement('canvas');c.width=W;c.height=h;const x=c.getContext('2d');let px=-10;while(px<W){const bw=26+R()*64,bh=h*(.22+R()*.78);x.fillStyle=col;x.fillRect(px,h-bh,bw,bh);if(win){x.fillStyle=win;for(let wy=h-bh+8;wy<h-6;wy+=9)for(let wx=px+5;wx<px+bw-5;wx+=8)if(R()<wp){x.globalAlpha=.35+R()*.5;x.fillRect(wx,wy,3,4)}x.globalAlpha=1}px+=bw+R()*6}return c}
+function build(){W=bg.width=innerWidth;H=bg.height=innerHeight;hy=H*.6;pal();sky=[mk(260,P.b2,.1,P.dk?P.win:null),mk(200,P.b1,.2,P.dk?P.win:null)];str=[];for(let i=0;i<90;i++){const side=i%2?1:-1;str.push({l:side*(.5+Math.floor(R()*4)+R()*.4),t:R(),v:.002+R()*.004,side})}}
+const pr=(l,t)=>{const s=Math.pow(t,2.4);return[W/2+l*W*.115*s,hy+(H-hy)*s,s]};
+function frame(){const m=1+sv;sv*=.94;let g=bx.createLinearGradient(0,0,0,hy);g.addColorStop(0,P.s1);g.addColorStop(1,P.s2);bx.fillStyle=g;bx.fillRect(0,0,W,hy+2);
+ g=bx.createRadialGradient(W/2,hy,0,W/2,hy,W*.6);g.addColorStop(0,P.gl);g.addColorStop(1,'transparent');bx.fillStyle=g;bx.fillRect(0,0,W,H);
+ bx.drawImage(sky[0],0,hy-260-scrollY*.03);bx.drawImage(sky[1],0,hy-200-scrollY*.07);
+ bx.fillStyle=P.road;bx.fillRect(0,hy,W,H-hy);bx.beginPath();bx.moveTo(W/2,hy);bx.lineTo(W/2-W*.62,H);bx.lineTo(W/2+W*.62,H);bx.closePath();bx.fillStyle=P.dk?'#0f1120':'#454b60';bx.fill();
+ bx.strokeStyle='rgba(255,255,255,.12)';bx.lineWidth=1;[-4,-2,0,2,4].forEach(l=>{const a=pr(l,1);bx.beginPath();bx.moveTo(W/2,hy);bx.lineTo(a[0],a[1]);bx.stroke()});
+ bx.globalCompositeOperation=P.dk?'lighter':'source-over';bx.lineCap='round';
+ for(const k of str){let t2;if(k.side>0){k.t+=k.v*m;if(k.t>1.05)k.t=.02;t2=k.t-.09}else{k.t-=k.v*m*.55;if(k.t<.02)k.t=1;t2=k.t+.07}
+  const a=pr(k.l,k.t),b=pr(k.l,Math.max(.01,t2));bx.globalAlpha=Math.min(1,.2+a[2]*.9);bx.lineWidth=1+a[2]*6;bx.strokeStyle=k.side>0?(P.dk?'#fff2cf':'#e8a000'):(P.dk?'#ff3b3b':'#d92020');bx.beginPath();bx.moveTo(b[0],b[1]);bx.lineTo(a[0],a[1]);bx.stroke()}
+ bx.globalAlpha=1;bx.globalCompositeOperation='source-over';requestAnimationFrame(frame)}
+try{build();addEventListener('resize',build);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',build);frame()}catch(e){}
+// loader
+const ld=$('ld'),ls=ld.querySelectorAll('i');[0,1,2].forEach(i=>setTimeout(()=>ls[i].classList.add('on'),400+i*600));
+setTimeout(()=>{ld.classList.add('gone');setTimeout(()=>{document.querySelectorAll('[data-split=hero]').forEach(e=>e.classList.add('in'));ld.remove()},500)},2300);
+// demo sim
+const rate=[0,0,0,0];function rnd(n){n=Math.imul(n^(n>>>15),0x2c1b3c6d);n=Math.imul(n^(n>>>12),0x297a2d39);return((n^(n>>>15))>>>0)/4294967296}
+class Sim{constructor(m){this.m=m;this.reset()}
+ reset(){this.t=0;this.q=[[],[],[],[]];this.ph=0;this.tin=0;this.yel=0;this.acc=[0,0,0,0];this.sw=0;this.dep=0;this.idle=0;this.ambW=null;this.pend=0}
+ len(g){return this.q[g*2].length+this.q[g*2+1].length}hasA(g){return this.q[g*2].some(c=>c.amb)||this.q[g*2+1].some(c=>c.amb)}
+ step(){const t=this.t;for(let d=0;d<4;d++)if(rnd(t*4+d+7)<rate[d]/60)this.q[d].push({a:t});if(this.pend){this.q[2].unshift({a:t,amb:1});this.pend=0}
+  if(this.yel>0){this.yel--;if(!this.yel){this.ph^=1;this.tin=0}}else{this.tin++;const a=this.len(this.ph),o=this.len(this.ph^1);
+   const sw=this.m===0?this.tin>=30:(this.tin>=8&&a===0&&o>0)||this.tin>=45||(this.tin>=15&&o>a*1.5+3)||(this.hasA(this.ph^1)&&this.tin>=5);
+   if(sw)this.yel=3;else for(const d of[this.ph*2,this.ph*2+1]){this.acc[d]+=.5;while(this.acc[d]>=1&&this.q[d].length){this.acc[d]--;const c=this.q[d].shift();this.dep++;this.sw+=t-c.a;if(c.amb)this.ambW=t-c.a}if(!this.q[d].length)this.acc[d]=Math.min(this.acc[d],.5)}}
+  this.idle+=this.q.reduce((s,a)=>s+a.length,0);this.t++}
+ stats(){const n=this.dep+this.q.reduce((s,a)=>s+a.length,0);let w=this.sw;for(const a of this.q)for(const c of a)w+=this.t-c.a;const f=this.idle*.8/3600;return{w:n?w/n:0,f,o:f*2.31,a:this.ambW}}
+ draw(cv){const x=cv.getContext('2d');x.fillStyle='#0a0c18';x.fillRect(0,0,340,340);x.fillStyle='#232842';x.fillRect(0,130,340,80);x.fillRect(130,0,80,340);x.fillStyle='#161a2e';x.fillRect(0,132,340,76);x.fillRect(132,0,76,340);
+  x.strokeStyle='rgba(255,255,255,.35)';x.setLineDash([8,8]);x.beginPath();x.moveTo(0,170);x.lineTo(130,170);x.moveTo(210,170);x.lineTo(340,170);x.moveTo(170,0);x.lineTo(170,130);x.moveTo(170,210);x.lineTo(170,340);x.stroke();x.setLineDash([]);
+  const pos=(d,i)=>{const o=12+i*20;return d===0?[150,130-o,0]:d===1?[190,210+o,0]:d===2?[210+o,150,1]:[130-o,190,1]};
+  for(let d=0;d<4;d++){this.q[d].slice(0,6).forEach((c,i)=>{const[px,py,h]=pos(d,i);x.fillStyle=c.amb?(this.t%2?'#ff4a4a':'#ffb3ab'):'#6aa6ff';x.beginPath();x.roundRect(px-(h?9:6),py-(h?6:9),h?18:12,h?12:18,3);x.fill()});const n=this.q[d].length;if(n>6){x.fillStyle='#a2abd0';x.font='bold 12px system-ui';x.fillText('+'+(n-6),d===2?300:d===3?8:(d?196:156),d===0?14:d===1?334:(d===2?144:204))}}
+  [[166,122],[174,218],[218,174],[122,166]].forEach((p,d)=>{const gr=(d>>1)===this.ph;x.fillStyle=this.yel&&gr?'#ffc83d':gr?'#3cf08f':'#ff4a4a';x.shadowColor=x.fillStyle;x.shadowBlur=12;x.beginPath();x.arc(p[0],p[1],6,0,6.3);x.fill();x.shadowBlur=0})}}
+const sims=[new Sim(0),new Sim(1)];function setR(n,e){rate[0]=rate[1]=n;rate[2]=rate[3]=e}setR(14,4);
+document.querySelectorAll('.chp[data-n]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chp[data-n]').forEach(s=>s.classList.remove('on'));b.classList.add('on');setR(+b.dataset.n,+b.dataset.e);sims.forEach(s=>s.reset())});
+$('am').onclick=()=>sims.forEach(s=>s.pend=1);$('rs').onclick=()=>sims.forEach(s=>s.reset());
+const cur={};function tw(id,v,f){cur[id]=(cur[id]??v)+(v-(cur[id]??v))*.15;$(id).textContent=f(cur[id])}
+setInterval(()=>{for(let i=0;i<3;i++)sims.forEach(s=>s.step());sims.forEach((s,i)=>{s.draw($('c'+i));$('s'+i).textContent=s.yel?'YELLOW':(s.ph?'E–W':'N–S')+' GREEN'});
+ const a=sims[0].stats(),b=sims[1].stats(),p=a.w>0?Math.round((1-b.w/a.w)*100):0;
+ tw('k1',b.w,v=>v.toFixed(1)+' s');tw('k2',b.f,v=>v.toFixed(2)+' L');tw('k3',b.o,v=>v.toFixed(2)+' kg');$('k4').textContent=b.a==null?'–':b.a+' s';
+ $('k1s').textContent='fixed: '+a.w.toFixed(1)+' s';$('k2s').textContent='fixed: '+a.f.toFixed(2)+' L';$('k3s').textContent='fixed: '+a.o.toFixed(2)+' kg';$('k4s').textContent=a.a==null?'':'fixed: '+a.a+' s';
+ tw('i1',Math.max(0,p),v=>Math.round(v)+'%');tw('i2',Math.max(0,a.f-b.f),v=>v.toFixed(1)+' L');tw('i3',Math.max(0,a.o-b.o),v=>v.toFixed(1)+' kg');tw('i4',a.a!=null&&b.a!=null?Math.max(0,a.a-b.a):0,v=>Math.round(v)+' s');
+ $('sg1').textContent=Math.max(0,p)+'%';
+ $('vd').textContent=sims[0].t<60?'Warming up…':p>=10?'EcoSmart is cutting waiting by '+p+'% by giving green where the cars are.':'Traffic is fairly balanced here, so both perform similarly. Try Rush hour.'},100);
+</script></body></html>

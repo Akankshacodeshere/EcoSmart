@@ -1,0 +1,5 @@
+scenario_id,name,ns_arrival_rate_per_min,ew_arrival_rate_per_min,fixed_cycle_sec,ecosmart_min_green_sec,ecosmart_max_green_sec,description
+rush_hour,Rush Hour Asymmetric,14,4,30,8,45,Heavy North-South commuter corridor with light East-West cross traffic
+balanced,Balanced Midday,9,9,30,8,45,Equal arrival rates across all four junction approaches
+night,Late Night Low Flow,5,2,30,8,45,Low volume overnight traffic where fixed timers cause empty-road waiting
+both_heavy,Both Heavy Gridlock,16,14,30,8,45,High saturation on both corridors testing max-green cap fairness
